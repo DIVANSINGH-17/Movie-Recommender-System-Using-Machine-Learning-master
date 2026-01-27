@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movie-recommender"
+version = "0.1.0"
+description = "Content-based and collaborative movie recommendations over the TMDB 5000 dataset"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "nltk>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["ruff>=0.5"]
+
+[project.scripts]
+movie-recommender = "movie_recommender.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+movie_recommender = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

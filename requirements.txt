@@ -1,5 +1,2 @@
-### dependency
-streamlit
-
-### local packages -
--e . 
+# Hosting platforms install from this file; the dependency list itself lives in pyproject.toml.
+-e .[ui]

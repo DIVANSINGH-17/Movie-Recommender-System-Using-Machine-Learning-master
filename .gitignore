@@ -141,3 +141,13 @@ configs/secrets.yaml
 
 
 
+
+# local settings, user database and response caches
+movie-recommender.toml
+*.db
+*.db-wal
+*.db-shm
+.cache/
+!src/movie_recommender/**
+__pycache__/
+*.pyc
