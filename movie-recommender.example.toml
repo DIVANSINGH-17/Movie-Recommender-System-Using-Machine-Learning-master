@@ -1,0 +1,31 @@
+# Copy to movie-recommender.toml and uncomment what you want to change.
+# Every value can also be set as MOVIEREC_<SECTION>_<FIELD>, e.g. MOVIEREC_API_PORT=9000.
+
+[paths]
+# data_dir = "data"
+# artifacts_dir = "artifacts"
+# database = "artifacts/user-data.db"
+
+[features]
+# max_features = 20000
+# top_cast = 4
+# director_weight = 2
+
+[model]
+# content_weight = 0.6
+# collaborative_weight = 0.3
+# popularity_weight = 0.1
+# diversity = 0.2
+
+[tmdb]
+# Prefer the TMDB_API_KEY environment variable over writing the key here.
+# language = "en-US"
+
+[api]
+# host = "127.0.0.1"
+# port = 8000
+# cors_origins = ["http://localhost:3000"]
+
+[log]
+# level = "INFO"
+# json = false
