@@ -1,2 +1,6 @@
 movie_list.pkl
 similarity.pkl
+model/
+*.db
+*.db-wal
+*.db-shm
