@@ -35,6 +35,7 @@ class SimilarityGraph:
                 # "Is a neighbour of" is not symmetric, but a path should work both ways.
                 edges[row][other] = edges[other][row] = max(score, edges[row].get(other, 0.0))
         self._edges = dict(edges)
+        self._size = len(table)
 
     def path(self, start: int, end: int, hop_cost: float = 0.35) -> Path | None:
         """The most natural chain of films from one to the other, or None if disconnected.
@@ -81,7 +82,7 @@ class SimilarityGraph:
         Franchises and tight subgenres settle on a shared label. Returns one label per row,
         numbered from 0 in order of decreasing community size.
         """
-        size = max(self._edges, default=-1) + 1
+        size = self._size
         labels = np.arange(size)
         generator = np.random.default_rng(seed)
         for _ in range(rounds):
