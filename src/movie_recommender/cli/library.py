@@ -27,6 +27,13 @@ def register(commands: argparse._SubParsersAction) -> None:
     delete.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     delete.set_defaults(run=run_user_delete)
 
+    token = actions.add_parser("token", help="issue an API token, shown only once")
+    token.add_argument("name")
+    token.add_argument("--label", default="", help="what the token is for")
+    token.add_argument("--days", type=positive_int, default=90, help="days until it expires")
+    token.add_argument("--revoke-all", action="store_true", help="revoke every token instead")
+    token.set_defaults(run=run_user_token)
+
     rate = commands.add_parser("rate", help="rate a movie")
     rate.add_argument("user")
     rate.add_argument("movie", type=movie_reference)
@@ -96,6 +103,18 @@ def run_user_delete(arguments: argparse.Namespace, settings: Settings) -> int:
                 return 1
         app.library.users.delete(user.user_id)
     print(f"deleted {user.name}")
+    return 0
+
+
+def run_user_token(arguments: argparse.Namespace, settings: Settings) -> int:
+    with create_application(settings) as app:
+        user = find_user(app, arguments.name)
+        if arguments.revoke_all:
+            print(f"revoked {app.library.tokens.revoke_all(user.user_id)} token(s)")
+            return 0
+        issued = app.library.tokens.issue(user.user_id, arguments.label, arguments.days)
+    print(issued.secret)
+    print(f"expires {issued.expires_at:%Y-%m-%d}; it cannot be shown again", file=sys.stderr)
     return 0
 
 

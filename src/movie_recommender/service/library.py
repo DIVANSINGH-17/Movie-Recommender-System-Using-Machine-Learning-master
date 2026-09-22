@@ -15,6 +15,7 @@ from movie_recommender.search.titles import TitleIndex
 from movie_recommender.storage.collections import CollectionRepository
 from movie_recommender.storage.database import Database
 from movie_recommender.storage.events import EventRepository
+from movie_recommender.storage.tokens import TokenRepository
 from movie_recommender.storage.users import (
     DismissalRepository,
     RatingRepository,
@@ -47,6 +48,7 @@ class Library:
         self.dismissals = DismissalRepository(database)
         self.collections = CollectionRepository(database)
         self.events = EventRepository(database)
+        self.tokens = TokenRepository(database)
 
     def import_ratings(
         self,

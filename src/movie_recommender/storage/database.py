@@ -79,6 +79,16 @@ MIGRATIONS: tuple[str, ...] = (
 
     CREATE INDEX events_by_build ON events (build_id, kind);
     """,
+    """
+    CREATE TABLE tokens (
+        token_id   INTEGER PRIMARY KEY,
+        user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+        digest     BLOB NOT NULL UNIQUE,
+        label      TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL
+    ) STRICT;
+    """,
 )
 
 
@@ -146,9 +156,7 @@ class Database:
     def _migrate(self) -> None:
         connection = self._connection()
         if self.version > len(MIGRATIONS):
-            raise StorageError(
-                f"{self._path} was created by a newer version of this application"
-            )
+            raise StorageError(f"{self._path} was created by a newer version of this application")
         while (version := self.version) < len(MIGRATIONS):
             # executescript commits any open transaction, so the script brings its own.
             script = (
