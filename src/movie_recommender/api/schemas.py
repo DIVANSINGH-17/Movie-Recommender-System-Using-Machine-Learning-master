@@ -145,6 +145,12 @@ class RecommendationList(Schema):
     items: list[RecommendationOut]
 
 
+class GroupIn(Schema):
+    """Tokens of the other members, sent in the body because URLs end up in access logs."""
+
+    member_tokens: list[str] = Field(min_length=1, max_length=9)
+
+
 class GroupItem(RecommendationOut):
     member_scores: list[float]
 
