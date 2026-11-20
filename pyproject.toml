@@ -19,8 +19,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-ui = ["streamlit>=1.36"]
-api = ["fastapi>=0.110", "uvicorn>=0.29"]
+ui = ["altair>=5.3", "streamlit>=1.40"]
+api = ["fastapi>=0.115", "python-multipart>=0.0.9", "uvicorn>=0.30"]
 dev = ["ruff>=0.5"]
 
 [project.scripts]
